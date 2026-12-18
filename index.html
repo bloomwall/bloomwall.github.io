@@ -60,6 +60,11 @@
 .bw-sticky-order a{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:min(100%,520px);min-height:54px;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;font-size:15px;box-shadow:0 8px 28px rgba(0,0,0,.22);border:2px solid #fff}
 body{padding-bottom:82px}
 @media(min-width:900px){.bw-sticky-order{left:auto;right:24px;width:280px}.bw-sticky-order a{width:100%}}
+.bw-sticky-reviews{position:fixed;z-index:10000;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px)}
+.bw-sticky-reviews a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 18px;border-radius:999px;background:#fff;color:var(--green);border:1px solid #d8e2d5;box-shadow:0 6px 22px rgba(20,49,35,.18);font-size:13px;font-weight:800;white-space:nowrap}
+.bw-sticky-reviews a span{color:#d69a25;letter-spacing:1px}
+#reviews{scroll-margin-top:76px}
+@media(max-width:480px){.bw-sticky-reviews{top:calc(8px + env(safe-area-inset-top))}.bw-sticky-reviews a{min-height:40px;padding:7px 14px;font-size:12px}}
 
 
 /* Bloomwall premium offer and checkout experience */
@@ -569,6 +574,7 @@ snaptr('track','PAGE_VIEW');
  });
 })();
 </script>
+<div class="bw-sticky-reviews"><a href="#reviews">تقييمات العملاء <span aria-label="خمس نجوم">★★★★★</span></a></div>
 <div class="bw-sticky-order"><a href="#checkout">اطلب الآن — اختر باقتك</a></div>
 </body>
 </html>
