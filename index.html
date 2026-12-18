@@ -332,7 +332,7 @@ snaptr('track','PAGE_VIEW');
    const count=Number(r.value);
    const names={1:'باقة البداية',2:'الباقة الثنائية',3:'باقة التوفير',5:'باقة العائلة',7:'الباقة الكبرى'};
    const countLabel=count===1?'علبة واحدة':count===2?'علبتان':count+' علب';
-   total.textContent=r.dataset.price+' ر.س';
+   if(total)total.textContent=r.dataset.price+' ر.س';
    if(summaryQty)summaryQty.textContent=(names[count]||'الباقة المختارة')+' · '+countLabel;
  }
  radios.forEach(function(r){
