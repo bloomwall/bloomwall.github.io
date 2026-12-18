@@ -181,6 +181,41 @@ body{padding-bottom:82px}
  .bw-order-assurance{font-size:9px;gap:7px 12px}
 }
 
+
+/* COSMA checkout structure reproduced for Bloomwall; only brand colors adapted */
+.order-section{padding:38px 15px 58px;background:linear-gradient(180deg,#fff,#f5f8f1)}
+.order-wrap{width:min(590px,100%);margin:0 auto}
+.intro{text-align:center;margin:0 0 16px}
+.intro .eyebrow{display:inline-block;color:var(--green2);letter-spacing:.12em;font-size:11px;font-weight:800;margin-bottom:3px}
+.intro h1{font-size:clamp(23px,5vw,31px);line-height:1.35;color:var(--green);margin:0 0 5px}
+.intro p{font-size:13px;color:var(--muted);margin:0}
+.trust-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 14px}
+.trust-row span{background:#fff;border:1px solid #e1e9de;border-radius:999px;padding:6px 10px;color:var(--green);font-size:11px;font-weight:700}
+.order-card{background:#fff;border:1px solid #e1e9de;border-radius:18px;padding:17px;box-shadow:0 12px 38px rgba(23,61,39,.08)}
+.offers{border:0;padding:0;margin:0 0 14px;min-width:0}
+.offer{position:relative;display:flex;align-items:center;gap:11px;border:1px solid #e1e9de;border-radius:13px;padding:13px 12px;margin:9px 0;cursor:pointer;background:#fff;transition:border-color .18s,background .18s,box-shadow .18s}
+.offer:has(input:checked){border-color:var(--green2);background:#f5f9f2;box-shadow:inset 0 0 0 1px var(--green2)}
+.offer.featured{border-color:#b9cdb3;background:linear-gradient(135deg,#fbfdf9,#f0f6ec)}
+.offer.featured:has(input:checked){border-color:var(--green2);background:linear-gradient(135deg,#f3f8ef,#eaf3e6)}
+.offer input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--green2)}
+.offer .details{display:flex;flex-direction:column;flex:1}
+.offer .details b{font-size:15px;color:var(--green)}
+.offer .details small,.offer .price small{font-size:11px;color:var(--muted)}
+.offer .price{display:flex;flex-direction:column;align-items:flex-start;color:var(--green);white-space:nowrap}
+.offer .price strong{font-size:16px}
+.offer .badge{position:absolute;top:-9px;left:13px;padding:3px 9px;border-radius:999px;background:var(--pink);color:#fff;font-size:10px;font-weight:800}
+.fields{display:grid;grid-template-columns:1fr;gap:9px}
+.fields input{display:block;width:100%;padding:13px 14px;border:1px solid #dce5d9;border-radius:11px;background:#fff;font:inherit;font-size:14px;outline:none;direction:rtl;text-align:right}
+.fields input:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(45,103,61,.10)}
+.check-note{text-align:center;font-size:11px;color:var(--muted);margin:11px 0 0}
+.order-card .submit{display:block;width:100%;border:0;border-radius:11px;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;padding:14px 16px;margin-top:9px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 20px rgba(23,61,39,.18)}
+.order-card .submit:hover{filter:brightness(.96)}
+.order-card .submit:disabled{opacity:.7;cursor:wait}
+.form-message{text-align:center;font-size:11px;color:#ad343f;min-height:18px;margin:8px 0 0}
+.bottom-note{text-align:center;color:var(--green);font-weight:800;font-size:13px;margin:18px 0 0}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.order-section{padding:31px 12px 54px}.order-card{padding:13px}.offer{padding:12px 10px}.offer .details b{font-size:14px}.offer .price strong{font-size:15px}}
+
 </style>
 
 <!-- Snapchat Pixel: Bloomwall -->
@@ -258,36 +293,67 @@ snaptr('track','PAGE_VIEW');
 </section>
 
 
-<section class="section bw-order-section" id="checkout">
- <div class="wrap checkout-wrap">
-  <div class="bw-order-heading">
-   <span class="eyebrow">تجربة طلب سهلة</span>
-   <h2>اختر باقتك وابدأ بزراعة الجمال</h2>
-   <p>حدد عدد العلب المناسب لك، ثم اترك بياناتك لتأكيد الطلب.</p>
+<section class="order-section" id="checkout">
+ <div class="order-wrap">
+  <div class="intro">
+   <span class="eyebrow">BLOOMWALL</span>
+   <h1>اختاري باقتك المناسبة 🌸</h1>
+   <p>كلما زادت الكمية زاد التوفير — الدفع عند الاستلام</p>
   </div>
-  <div class="checkout-card bw-checkout-card" id="BLOOMWALL-CHECKOUT">
-   <form id="bloomwall-order-form">
-    <div class="bw-step-heading cosma-step"><span class="bw-step-number">1</span><div><strong>اختَر باقتك</strong><small>اضغط على العرض المناسب لك</small></div></div>
-    <fieldset class="package-grid bw-package-grid cosma-offers" role="radiogroup" aria-label="اختر الباقة"><legend class="visually-hidden">اختر باقتك</legend>
-     <label class="package-option bw-package"><input type="radio" name="package" value="1" data-price="179" checked><span class="bw-package-top"><strong>باقة البداية</strong><span class="bw-package-mark">1 علبة</span></span><span class="bw-package-price">179 <small>ر.س</small></span><span class="bw-package-foot">علبة واحدة</span><span class="bw-select-indicator">✓</span></label>
-     <label class="package-option bw-package"><input type="radio" name="package" value="2" data-price="199"><span class="bw-package-top"><strong>الباقة الثنائية</strong><span class="bw-package-mark">2 علب</span></span><span class="bw-package-price">199 <small>ر.س</small></span><span class="bw-package-foot">علبتان بسعر خاص</span><span class="bw-select-indicator">✓</span></label>
-     <label class="package-option bw-package"><input type="radio" name="package" value="3" data-price="249"><span class="bw-package-top"><strong>باقة التوفير</strong><span class="bw-package-mark">3 علب</span></span><span class="bw-package-price">249 <small>ر.س</small></span><span class="bw-package-foot">ثلاث علب</span><span class="bw-select-indicator">✓</span></label>
-     <label class="package-option bw-package"><input type="radio" name="package" value="5" data-price="269"><span class="bw-package-top"><strong>باقة العائلة</strong><span class="bw-package-mark">5 علب</span></span><span class="bw-package-price">269 <small>ر.س</small></span><span class="bw-package-foot">خمس علب</span><span class="bw-select-indicator">✓</span></label>
-     <label class="package-option bw-package bw-package-best"><input type="radio" name="package" value="7" data-price="299"><span class="bw-best-tag">أوفر سعر للعلبة</span><span class="bw-package-top"><strong>الباقة الكبرى</strong><span class="bw-package-mark">7 علب</span></span><span class="bw-package-price">299 <small>ر.س</small></span><span class="bw-package-foot">سبع علب — قيمة أكبر</span><span class="bw-select-indicator">✓</span></label>
-    </fieldset>
-    <div class="cosma-divider"></div>
-    <div class="bw-step-heading bw-details-heading cosma-step"><span class="bw-step-number">2</span><div><strong>بيانات الطلب</strong><small>أدخل الاسم ورقم الجوال لتأكيد طلبك</small></div></div>
-    <div class="checkout-fields bw-checkout-fields cosma-fields">
-     <div><label for="bw-name">الاسم الكامل</label><input id="bw-name" name="name" autocomplete="name" placeholder="مثال: محمد أحمد" required></div>
-     <div><label for="bw-phone">رقم الجوال</label><input id="bw-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" required></div>
-    </div>
-    <div class="cosma-cod"><span class="cosma-cod-icon">✓</span><strong>الدفع عند الاستلام</strong><small>سنتواصل معك لتأكيد الطلب قبل الشحن</small></div>
-    <button class="btn checkout-submit bw-submit" type="submit">تأكيد الطلب الآن</button>
-    <p class="checkout-help bw-checkout-help">🔒 بياناتك تستخدم لتأكيد الطلب فقط. سنتواصل معك قبل الشحن.</p>
-    <div class="checkout-status" id="bw-status" role="status"></div>
-   </form>
+
+  <div class="trust-row" aria-label="مزايا الطلب">
+   <span>✓ الدفع عند الاستلام</span>
+   <span>✓ طلب سريع وسهل</span>
+   <span>✓ تأكيد الطلب هاتفياً</span>
   </div>
-  <div class="bw-order-assurance"><span>✓ اختيار الباقة واضح</span><span>✓ تأكيد الطلب عبر الهاتف</span><span>✓ لا حاجة لعنوان الآن</span></div>
+
+  <form id="bloomwall-order-form" class="order-card">
+   <fieldset class="offers">
+    <legend class="visually-hidden">اختاري الباقة</legend>
+
+    <label class="offer">
+     <input type="radio" name="package" value="1" data-price="179" checked>
+     <span class="details"><b>باقة البداية</b><small>علبة واحدة</small></span>
+     <span class="price"><strong>179 ريال</strong><small>للبداية</small></span>
+    </label>
+
+    <label class="offer">
+     <input type="radio" name="package" value="2" data-price="199">
+     <span class="details"><b>الباقة الثنائية</b><small>علبتان</small></span>
+     <span class="price"><strong>199 ريال</strong><small>سعر خاص</small></span>
+    </label>
+
+    <label class="offer">
+     <input type="radio" name="package" value="3" data-price="249">
+     <span class="details"><b>باقة التوفير</b><small>3 علب</small></span>
+     <span class="price"><strong>249 ريال</strong><small>توفير أكبر</small></span>
+    </label>
+
+    <label class="offer">
+     <input type="radio" name="package" value="5" data-price="269">
+     <span class="details"><b>باقة العائلة</b><small>5 علب</small></span>
+     <span class="price"><strong>269 ريال</strong><small>قيمة ممتازة</small></span>
+    </label>
+
+    <label class="offer featured">
+     <input type="radio" name="package" value="7" data-price="299">
+     <span class="badge">أفضل قيمة</span>
+     <span class="details"><b>الباقة الكبرى</b><small>7 علب</small></span>
+     <span class="price"><strong>299 ريال</strong><small>أوفر سعر للعلبة 🌿</small></span>
+    </label>
+   </fieldset>
+
+   <div class="fields">
+    <label><span class="visually-hidden">الاسم الكامل</span><input id="bw-name" name="name" autocomplete="name" placeholder="الاسم الكامل" required minlength="2"></label>
+    <label><span class="visually-hidden">رقم الهاتف</span><input id="bw-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="رقم الجوال" required></label>
+   </div>
+
+   <p class="check-note">الدفع عند الاستلام — سنتواصل معك لتأكيد الطلب قبل الشحن</p>
+   <button class="submit" type="submit">تأكيد الطلب — الدفع عند الاستلام</button>
+   <p id="bw-status" class="form-message" role="status" aria-live="polite"></p>
+  </form>
+
+  <p class="bottom-note">ازرعي الجمال مع Bloomwall اليوم 🌸</p>
  </div>
 </section>
 
