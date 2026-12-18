@@ -50,6 +50,17 @@
 .topbar{padding:0 12px 8px;overflow:hidden}
 .topbar-image{display:block;width:100%;height:auto;max-width:none;max-height:none;object-fit:contain;margin:0 auto 8px}
 @media(max-width:800px){.topbar{padding:0 0 8px}.topbar-image{width:100vw;max-width:none;height:auto;margin:0 calc(50% - 50vw) 8px}}
+
+/* Visibility safeguard for primary actions and checkout */
+.actions{display:flex!important;visibility:visible!important;opacity:1!important}
+.actions .btn,.final-cta .btn,.checkout-submit{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+.checkout-submit{display:flex!important;width:100%!important;min-height:56px!important;align-items:center!important;justify-content:center!important;background:var(--pink)!important;color:#fff!important}
+#checkout,.checkout-wrap,.checkout-card,#bloomwall-order-form{visibility:visible!important;opacity:1!important}
+.bw-sticky-order{position:fixed;z-index:9999;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.bw-sticky-order a{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:min(100%,520px);min-height:54px;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;font-size:15px;box-shadow:0 8px 28px rgba(0,0,0,.22);border:2px solid #fff}
+body{padding-bottom:82px}
+@media(min-width:900px){.bw-sticky-order{left:auto;right:24px;width:280px}.bw-sticky-order a{width:100%}}
+
 </style>
 
 <!-- Snapchat Pixel: Bloomwall -->
@@ -309,5 +320,6 @@ snaptr('track','PAGE_VIEW');
  });
 })();
 </script>
+<div class="bw-sticky-order"><a href="#checkout">اطلب الآن — اختر باقتك</a></div>
 </body>
 </html>
