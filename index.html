@@ -16,6 +16,26 @@
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}.step{background:#fff;padding:23px;border-radius:20px;border:1px solid var(--line);position:relative}.step:before{counter-increment:step;content:"0" counter(step);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;margin-bottom:15px}.step h3{margin:0 0 7px;color:var(--green);font-size:17px}.step p{margin:0;color:var(--muted);font-size:13px}
 .review-note{max-width:760px;margin:0 auto 22px;text-align:center;background:#fff5e8;border:1px solid #f0dfc3;border-radius:14px;padding:12px 16px;font-size:12px;color:#795b2c}.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.review{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(25,55,34,.04)}.review-top{display:flex;align-items:center;gap:12px}.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#e9c8b9,#f6e7d5);display:grid;place-items:center;color:var(--green);font-weight:800}.review h3{font-size:14px;margin:0;color:var(--green)}.review small{color:#8b9389;font-size:11px}.stars{color:#d69a25;letter-spacing:2px;font-size:13px;margin:13px 0 6px}.review p{font-size:13px;color:#536052;margin:0}
 .final-cta{background:var(--green);color:#fff;border-radius:30px;padding:44px 30px;text-align:center;position:relative;overflow:hidden}.final-cta:before,.final-cta:after{content:"✿";position:absolute;font-size:150px;color:rgba(255,255,255,.06)}.final-cta:before{top:-45px;right:3%}.final-cta:after{bottom:-75px;left:4%}.final-cta h2{font-size:clamp(26px,4vw,42px);margin:0 0 10px}.final-cta p{color:#dbe7d9;margin:0 auto 22px;max-width:580px;font-size:14px}.final-cta .btn{background:#fff;color:var(--green);box-shadow:none}.footer{padding:28px 0;text-align:center;color:#788276;font-size:11px}
+#checkout{scroll-margin-top:18px}
+.checkout-wrap{max-width:820px;margin:auto}
+.checkout-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:var(--shadow)}
+.package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.package-option{position:relative;border:1.5px solid var(--line);border-radius:17px;padding:15px 10px;text-align:center;cursor:pointer;background:#fff;transition:.18s}
+.package-option:has(input:checked){border-color:var(--pink);background:#fff5f8;box-shadow:0 0 0 2px rgba(197,30,97,.08)}
+.package-option input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.package-option strong{display:block;color:var(--green);font-size:17px}
+.package-option span{display:block;color:var(--muted);font-size:12px}
+.package-option b{display:block;color:var(--pink);font-size:22px;margin-top:5px}
+.checkout-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.checkout-fields label{display:block;font-size:13px;font-weight:800;color:var(--green);margin-bottom:6px}
+.checkout-fields input{width:100%;height:52px;border:1px solid #d9dfd5;border-radius:13px;padding:0 14px;font:inherit;outline:none;background:#fff}
+.checkout-fields input:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(45,103,61,.1)}
+.checkout-total{display:flex;justify-content:space-between;align-items:center;padding:16px 0;margin-top:16px;border-top:1px solid var(--line);font-weight:800;color:var(--green)}
+.checkout-total strong{font-size:25px;color:var(--pink)}
+.checkout-submit{width:100%;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px}
+.checkout-help{font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0}
+.checkout-status{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#fff5e8;color:#795b2c;font-size:13px;text-align:center}
+@media(max-width:560px){.package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.checkout-fields{grid-template-columns:1fr}.checkout-card{border-radius:20px}}
 @media(max-width:800px){.hero-grid{padding:12px 0 26px;gap:14px}.hero-copy{padding:8px 4px 0;text-align:center}.hero-copy p{margin-inline:auto}.hero-pills,.actions{justify-content:center}.hero-visual{width:100vw;margin-inline:calc(50% - 50vw);padding:0;border-radius:0;background:linear-gradient(145deg,#edf2e9,#fff);border-block:1px solid #dfe6dc}.hero-visual img{width:100%;height:auto;max-height:none;min-height:0;object-fit:contain;object-position:center;border-radius:0;border:0}.hero-stamp{right:8px;bottom:12px}.features{grid-template-columns:repeat(2,1fr)}.image-panel{grid-template-columns:1fr}.image-panel img{height:auto;min-height:0;max-height:none;object-fit:contain}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:230px;aspect-ratio:4/5;object-fit:cover}.reviews{grid-template-columns:1fr 1fr}.section{padding:54px 0}}
 @media(max-width:480px){.wrap{width:min(100% - 24px,1120px)}.topbar{font-size:10px}.nav{padding:13px 0}.brand{font-size:21px}.nav-note{font-size:10px}.hero h1{font-size:42px}.hero-copy p{font-size:14px}.pill{font-size:10px;padding:7px 10px}.btn{min-height:49px;padding:0 22px;font-size:13px}.features{gap:9px}.feature{padding:16px 13px;border-radius:16px}.feature h3{font-size:14px}.feature p{font-size:11px}.feature-icon{width:40px;height:40px;font-size:20px}.gallery{gap:9px}.gallery img{height:190px;aspect-ratio:4/5;object-fit:cover}.gallery figcaption{font-size:12px;padding:10px}.steps{grid-template-columns:1fr;gap:10px}.step{padding:18px}.reviews{grid-template-columns:1fr}.review{padding:17px}.section-head{margin-bottom:24px}.section{padding:44px 0}.final-cta{padding:34px 18px;border-radius:22px}}
 
@@ -51,7 +71,7 @@ snaptr('track','PAGE_VIEW');
    <h1>حوّل جدارك إلى <em>حديقة مزهرة</em></h1>
    <p>امنح الجدران والأسوار والشرفات لمسة طبيعية مفعمة بالألوان مع بذور الزهور المتسلقة. مساحة خضراء تنمو بعنايتك وتضيف للمكان روحاً أجمل.</p>
    <div class="hero-pills"><span class="pill">✿ ألوان زاهية</span><span class="pill">♧ مناسبة للمساحات الخارجية</span><span class="pill">❀ تجربة زراعة ممتعة</span></div>
-   <div class="actions"><a class="btn" href="#details">اكتشف المنتج <span aria-hidden="true">←</span></a><a class="btn secondary" href="#planting">طريقة الزراعة</a></div>
+   <div class="actions"><a class="btn" href="#checkout">اطلب الآن واختر باقتك <span aria-hidden="true">←</span></a><a class="btn secondary" href="#details">اكتشف المنتج</a></div>
   </div>
   <div class="hero-visual">
    <img src="ChatGPT%20Image%20Aug%206,%202026,%2001_01_55%20AM.png" alt="مشهد الزهور المتسلقة لعلامة Bloomwall">
@@ -106,10 +126,56 @@ snaptr('track','PAGE_VIEW');
  </div>
 </section>
 
+
+<section class="section" id="checkout" style="background:#f1f2e9">
+ <div class="wrap checkout-wrap">
+  <div class="section-head"><span class="eyebrow">اطلب الآن</span><h2>اختر الباقة المناسبة لك</h2><p>عروض Bloomwall الخاصة — اختر عدد العلب ثم أدخل بيانات التواصل.</p></div>
+  <div class="checkout-card" id="BLOOMWALL-CHECKOUT">
+   <form id="bloomwall-order-form">
+    <div class="package-grid" role="radiogroup" aria-label="اختر الباقة">
+     <label class="package-option"><input type="radio" name="package" value="1" data-price="179" checked><strong>علبة واحدة</strong><span>باقة البداية</span><b>179 ر.س</b></label>
+     <label class="package-option"><input type="radio" name="package" value="2" data-price="199"><strong>علبتان</strong><span>عرض خاص</span><b>199 ر.س</b></label>
+     <label class="package-option"><input type="radio" name="package" value="3" data-price="249"><strong>3 علب</strong><span>عرض مميز</span><b>249 ر.س</b></label>
+     <label class="package-option"><input type="radio" name="package" value="5" data-price="269"><strong>5 علب</strong><span>قيمة أفضل</span><b>269 ر.س</b></label>
+     <label class="package-option"><input type="radio" name="package" value="7" data-price="299"><strong>7 علب</strong><span>أفضل عرض</span><b>299 ر.س</b></label>
+    </div>
+    <div class="checkout-fields">
+     <div><label for="bw-name">الاسم الكامل</label><input id="bw-name" name="name" autocomplete="name" placeholder="اكتب اسمك" required></div>
+     <div><label for="bw-phone">رقم الهاتف</label><input id="bw-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" required></div>
+    </div>
+    <div class="checkout-total"><span>إجمالي الباقة المختارة</span><strong id="bw-total">179 ر.س</strong></div>
+    <button class="btn checkout-submit" type="submit">تأكيد الطلب الآن</button>
+    <p class="checkout-help">أدخل الاسم ورقم الهاتف وسنتواصل معك لتأكيد الطلب قبل الشحن.</p>
+    <div class="checkout-status" id="bw-status" role="status"></div>
+   </form>
+  </div>
+ </div>
+</section>
+
 <section class="section wrap">
- <div class="final-cta"><h2>اجعل مساحتك أقرب إلى الطبيعة</h2><p>اكتشف بذور الزهور المتسلقة وابدأ مشروعك الأخضر بخطوات بسيطة. أضف سعرك وتفاصيل الطلب لتهيئة زر الشراء.</p><a class="btn" href="#details">العودة إلى تفاصيل المنتج ↑</a></div>
+ <div class="final-cta"><h2>اجعل مساحتك أقرب إلى الطبيعة</h2><p>اكتشف بذور الزهور المتسلقة وابدأ مشروعك الأخضر بخطوات بسيطة. أضف سعرك وتفاصيل الطلب لتهيئة زر الشراء.</p><a class="btn" href="#checkout">اطلب الآن — اختر باقتك</a></div>
 </section>
 </main>
 <footer class="footer"><div class="wrap">BLOOMWALL · الجمال ينمو مع العناية</div></footer>
+
+<script>
+(function(){
+ const form=document.getElementById('bloomwall-order-form');
+ if(!form)return;
+ const total=document.getElementById('bw-total');
+ const radios=form.querySelectorAll('input[name="package"]');
+ radios.forEach(function(r){r.addEventListener('change',function(){total.textContent=r.dataset.price+' ر.س';});});
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('bw-name').value.trim();
+  const phone=document.getElementById('bw-phone').value.replace(/[\\s-]/g,'');
+  const status=document.getElementById('bw-status');
+  if(name.length<2){status.style.display='block';status.textContent='يرجى إدخال الاسم بشكل صحيح.';return;}
+  if(!/^\\+?[0-9]{8,15}$/.test(phone)){status.style.display='block';status.textContent='يرجى إدخال رقم هاتف صحيح.';return;}
+  status.style.display='block';
+  status.textContent='تم تجهيز واجهة الطلب، لكن استقبال الطلبات لم يُفعّل بعد. أرسل رابط API لتفعيل الإرسال وتسجيل عملية الشراء.';
+ });
+})();
+</script>
 </body>
 </html>
