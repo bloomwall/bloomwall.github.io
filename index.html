@@ -264,6 +264,13 @@ body{padding-bottom:82px}
  .customer-panel .submit{font-size:15px}
 }
 
+
+/* Bloomwall customer review photos — preserve each original image without cropping */
+.bw-reviews-section{background:linear-gradient(180deg,#f1f2e9 0%,#fbf8f1 100%)}
+.bw-review-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:960px;margin-inline:auto;align-items:start}
+.bw-review-photo{margin:0;overflow:hidden;background:#fff;border:1px solid #e4e8dc;border-radius:22px;padding:10px;box-shadow:0 14px 34px rgba(23,61,39,.08)}
+.bw-review-photo img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;object-position:center;border-radius:14px;background:#fff}
+@media(max-width:680px){.bw-review-gallery{grid-template-columns:1fr;gap:16px;width:100%;max-width:520px}.bw-review-photo{padding:7px;border-radius:17px}.bw-review-photo img{max-height:none;border-radius:11px}}
 </style>
 
 <!-- Snapchat Pixel: Bloomwall -->
@@ -328,14 +335,14 @@ snaptr('track','PAGE_VIEW');
  </div>
 </section>
 
-<section class="section" style="background:#f1f2e9" id="reviews">
+<section class="section bw-reviews-section" id="reviews">
  <div class="wrap">
-  <div class="section-head"><span class="eyebrow">مساحة تجارب العملاء</span><h2>نحب أن نرى حديقتك تزهر</h2><p>نخصص هذه المساحة لصور وتجارب المشترين بعد استلام المنتج وزراعته.</p></div>
-  <div class="review-note">بطاقات توضيحية لتصميم قسم التقييمات فقط — ليست آراء عملاء حقيقية أو نتائج موثقة. استبدلها بتقييمات وصور أصلية بإذن أصحابها قبل النشر.</div>
-  <div class="reviews">
-   <article class="review"><div class="review-top"><div class="avatar">م</div><div><h3>مراجعة عميلة</h3><small>تُضاف المدينة بعد التحقق</small></div></div><div class="stars">★★★★★</div><p>«أضيفوا هنا تجربة العميلة الفعلية حول سهولة الزراعة وما لاحظته من مراحل النمو.»</p></article>
-   <article class="review"><div class="review-top"><div class="avatar">س</div><div><h3>مراجعة عميلة</h3><small>تُضاف المدينة بعد التحقق</small></div></div><div class="stars">★★★★★</div><p>«يُدرج هنا تعليق حقيقي عن المنتج، مع صورة للنبات إذا وافق صاحب التقييم.»</p></article>
-   <article class="review"><div class="review-top"><div class="avatar">ع</div><div><h3>مراجعة عميل</h3><small>تُضاف المدينة بعد التحقق</small></div></div><div class="stars">★★★★★</div><p>«تُكتب هنا تجربة موثقة بعد الاستخدام، من دون إضافة نتائج أو وعود غير مؤكدة.»</p></article>
+  <div class="section-head"><span class="eyebrow">آراء وتجارب العملاء</span><h2>تجاربكم تُلهمنا 🌸</h2><p>صور ومشاركات أُضيفت إلى Bloomwall — نعتز بمشاركة تجاربكم معنا.</p></div>
+  <div class="reviews bw-review-gallery">
+   <article class="bw-review-photo"><img src="ose-01.jpg" alt="صورة من مشاركة أحد العملاء مع Bloomwall" loading="lazy"></article>
+   <article class="bw-review-photo"><img src="ose-03.jpg" alt="صورة من مشاركة أحد العملاء مع Bloomwall" loading="lazy"></article>
+   <article class="bw-review-photo"><img src="ose-04.jpg" alt="صورة من مشاركة أحد العملاء مع Bloomwall" loading="lazy"></article>
+   <article class="bw-review-photo"><img src="ose-0%D9%A11.jpg" alt="صورة من مشاركة أحد العملاء مع Bloomwall" loading="lazy"></article>
   </div>
  </div>
 </section>
