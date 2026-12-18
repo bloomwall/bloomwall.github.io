@@ -271,6 +271,15 @@ body{padding-bottom:82px}
 .bw-review-photo{margin:0;overflow:hidden;background:#fff;border:1px solid #e4e8dc;border-radius:22px;padding:10px;box-shadow:0 14px 34px rgba(23,61,39,.08)}
 .bw-review-photo img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;object-position:center;border-radius:14px;background:#fff}
 @media(max-width:680px){.bw-review-gallery{grid-template-columns:1fr;gap:16px;width:100%;max-width:520px}.bw-review-photo{padding:7px;border-radius:17px}.bw-review-photo img{max-height:none;border-radius:11px}}
+
+/* Bloomwall: vertical offers and post-checkout feature image */
+.checkout-columns{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+.package-panel,.customer-panel{width:100%;min-width:0}
+.offers{display:flex!important;flex-direction:column!important;align-items:stretch;width:100%;gap:9px}
+.offers>.offer{display:flex;width:100%;max-width:none;box-sizing:border-box;margin:0;min-height:68px}
+.post-checkout-feature{width:min(100% - 32px,920px);margin:24px auto 30px;padding:clamp(8px,2vw,16px);border:1px solid #e1e9dc;border-radius:24px;background:linear-gradient(145deg,#f7faf3,#fff);box-shadow:0 14px 38px rgba(23,61,39,.09);box-sizing:border-box}
+.post-checkout-feature img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:16px}
+@media(max-width:560px){.post-checkout-feature{width:calc(100% - 20px);margin:16px auto 24px;padding:7px;border-radius:18px}.post-checkout-feature img{border-radius:12px}}
 </style>
 
 <!-- Snapchat Pixel: Bloomwall -->
@@ -367,7 +376,11 @@ snaptr('track','PAGE_VIEW');
       <label class="offer"><input type="radio" name="package" value="2" data-price="199"><span class="details"><b>الباقة الثنائية</b><small>علبتان</small></span><span class="price"><strong>199 ريال</strong><small>سعر خاص</small></span></label>
       <label class="offer"><input type="radio" name="package" value="3" data-price="249"><span class="details"><b>باقة التوفير</b><small>3 علب</small></span><span class="price"><strong>249 ريال</strong><small>توفير أكبر</small></span></label>
       <label class="offer"><input type="radio" name="package" value="5" data-price="269"><span class="details"><b>باقة العائلة</b><small>5 علب</small></span><span class="price"><strong>269 ريال</strong><small>قيمة ممتازة</small></span></label>
-      <label class="offer featured"><input type="radio" name="package" value="7" data-price="299"><span class="badge">أفضل قيمة</span><span class="details"><b>الباقة الكبرى</b><small>7 علب</small></span><span class="price"><strong>299 ريال</strong><small>أوفر سعر للعلبة 🌿</small></span></label>
+      <label class="offer featured"><input type="radio" name="package" value="7" data-price="299"><span class="badge">أفضل قيمة</span><span class="details"><b>الباقة الكبرى</b><small>7 علب</small></span><span class="price"><strong>299 ريال</strong><small>أوفر سعر للعلبة 🌿</
+
+<section class="post-checkout-feature" aria-label="Bloomwall">
+ <img src="0742b039a2b0ef4de8dea47f0bb9a857.webp" alt="Bloomwall — لمسة من الطبيعة" loading="lazy">
+</section>small></span></label>
      </fieldset>
     </section>
 
