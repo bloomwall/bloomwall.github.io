@@ -61,6 +61,69 @@
 body{padding-bottom:82px}
 @media(min-width:900px){.bw-sticky-order{left:auto;right:24px;width:280px}.bw-sticky-order a{width:100%}}
 
+
+/* Bloomwall premium offer and checkout experience */
+.bw-order-section{background:linear-gradient(180deg,#f0f3e9 0%,#fbf8f1 100%);position:relative}
+.bw-order-heading{text-align:center;max-width:700px;margin:0 auto 30px}
+.bw-order-heading h2{font-size:clamp(27px,4.5vw,43px);line-height:1.35;color:var(--green);margin:12px 0}
+.bw-order-heading p{color:var(--muted);font-size:14px;margin:0}
+.bw-checkout-card{border:1px solid #e1e7dc;border-radius:28px;padding:clamp(18px,3.8vw,36px);box-shadow:0 22px 60px rgba(23,61,39,.12);background:#fff}
+.bw-step-heading{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.bw-step-number{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#eaf1e7;color:var(--green);font-size:13px;font-weight:800}
+.bw-step-heading strong{display:block;color:var(--green);font-size:17px;line-height:1.5}
+.bw-step-heading small{display:block;color:#879084;font-size:11px;margin-top:2px}
+.bw-package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.bw-package{min-height:150px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch;text-align:right;padding:17px 16px 15px;border:1.5px solid #e4e9df;border-radius:19px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s;overflow:visible}
+.bw-package:hover{border-color:#9db39b;transform:translateY(-2px)}
+.bw-package:has(input:checked){border:2px solid var(--green2);background:linear-gradient(145deg,#f3f8ef,#fff);box-shadow:0 8px 22px rgba(23,61,39,.10);padding:16px 15px 14px}
+.bw-package input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}
+.bw-package-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.bw-package-top strong{font-size:13px;color:var(--green);font-weight:800}
+.bw-package-mark{font-size:10px;color:#697b68;background:#edf2e9;border-radius:20px;padding:4px 8px;white-space:nowrap}
+.bw-package-price{display:block;font-size:29px;font-weight:800;line-height:1.4;color:var(--pink);margin-top:12px;direction:rtl}
+.bw-package-price small{font-size:12px;color:#7b8378;font-weight:700}
+.bw-package-foot{font-size:11px;color:#818a7e;margin-top:1px}
+.bw-select-indicator{position:absolute;left:12px;bottom:12px;width:22px;height:22px;border:1.5px solid #dce4d9;border-radius:50%;display:grid;place-items:center;font-size:12px;color:transparent;background:#fff}
+.bw-package:has(input:checked) .bw-select-indicator{background:var(--green);border-color:var(--green);color:#fff}
+.bw-package-best{margin-top:5px}
+.bw-best-tag{position:absolute;top:-13px;right:14px;background:var(--pink);color:#fff;font-size:10px;font-weight:800;padding:4px 11px;border-radius:20px;z-index:3;box-shadow:0 4px 12px rgba(197,30,97,.2)}
+.bw-order-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 28px;padding:17px 19px;background:#f6f8f2;border:1px solid #e7ecdf;border-radius:17px}
+.bw-summary-kicker{display:block;color:#899184;font-size:10px;margin-bottom:3px}
+.bw-order-summary strong{display:block;color:var(--green);font-size:14px}
+.bw-summary-price{text-align:left;white-space:nowrap}
+.bw-summary-price small{display:block;color:#899184;font-size:10px}
+.bw-summary-price strong{font-size:24px;color:var(--pink)}
+.bw-details-heading{padding-top:2px}
+.bw-checkout-fields{margin-top:0;gap:13px}
+.bw-checkout-fields label{font-size:12px;margin-bottom:7px}
+.bw-checkout-fields input{height:56px;border:1.5px solid #e0e6dc;border-radius:13px;background:#fcfdfb;font-size:14px;padding:0 15px}
+.bw-checkout-fields input::placeholder{color:#a5ada1}
+.bw-checkout-fields input:focus{border-color:var(--green2);background:#fff;box-shadow:0 0 0 3px rgba(45,103,61,.09)}
+.bw-submit{display:flex!important;gap:12px;margin-top:22px;min-height:59px!important;border-radius:14px!important;background:linear-gradient(100deg,#c51e61,#a91650)!important;box-shadow:0 10px 22px rgba(197,30,97,.20)!important;font-size:16px!important}
+.bw-submit:disabled{opacity:.65!important;cursor:wait}
+.bw-checkout-help{font-size:11px;margin:11px 0 0;color:#7d877b}
+.bw-order-assurance{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:20px;color:#667462;font-size:11px}
+.bw-order-assurance span{white-space:nowrap}
+@media(max-width:680px){
+ .bw-order-section{padding:48px 0}
+ .bw-order-heading{margin-bottom:24px}
+ .bw-checkout-card{padding:17px 13px;border-radius:21px}
+ .bw-package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .bw-package{min-height:132px;padding:14px 12px}
+ .bw-package:has(input:checked){padding:13px 11px}
+ .bw-package-top strong{font-size:12px}
+ .bw-package-price{font-size:26px;margin-top:9px}
+ .bw-order-summary{margin:20px 0 24px;padding:14px 13px}
+ .bw-order-assurance{gap:8px 14px;font-size:10px}
+ .bw-submit{min-height:57px!important}
+}
+@media(max-width:380px){
+ .bw-package{padding:12px 10px}
+ .bw-package-top{align-items:flex-start;flex-direction:column}
+ .bw-package-price{font-size:24px}
+ .bw-package-mark{font-size:9px}
+}
+
 </style>
 
 <!-- Snapchat Pixel: Bloomwall -->
@@ -138,28 +201,40 @@ snaptr('track','PAGE_VIEW');
 </section>
 
 
-<section class="section" id="checkout" style="background:#f1f2e9">
+<section class="section bw-order-section" id="checkout">
  <div class="wrap checkout-wrap">
-  <div class="section-head"><span class="eyebrow">اطلب الآن</span><h2>اختر الباقة المناسبة لك</h2><p>عروض Bloomwall الخاصة — اختر عدد العلب ثم أدخل بيانات التواصل.</p></div>
-  <div class="checkout-card" id="BLOOMWALL-CHECKOUT">
+  <div class="bw-order-heading">
+   <span class="eyebrow">تجربة طلب سهلة</span>
+   <h2>اختر باقتك وابدأ بزراعة الجمال</h2>
+   <p>حدد عدد العلب المناسب لك، ثم اترك بياناتك لتأكيد الطلب.</p>
+  </div>
+  <div class="checkout-card bw-checkout-card" id="BLOOMWALL-CHECKOUT">
    <form id="bloomwall-order-form">
-    <div class="package-grid" role="radiogroup" aria-label="اختر الباقة">
-     <label class="package-option"><input type="radio" name="package" value="1" data-price="179" checked><strong>علبة واحدة</strong><span>باقة البداية</span><b>179 ر.س</b></label>
-     <label class="package-option"><input type="radio" name="package" value="2" data-price="199"><strong>علبتان</strong><span>عرض خاص</span><b>199 ر.س</b></label>
-     <label class="package-option"><input type="radio" name="package" value="3" data-price="249"><strong>3 علب</strong><span>عرض مميز</span><b>249 ر.س</b></label>
-     <label class="package-option"><input type="radio" name="package" value="5" data-price="269"><strong>5 علب</strong><span>قيمة أفضل</span><b>269 ر.س</b></label>
-     <label class="package-option"><input type="radio" name="package" value="7" data-price="299"><strong>7 علب</strong><span>أفضل عرض</span><b>299 ر.س</b></label>
+    <div class="bw-step-heading"><span class="bw-step-number">01</span><div><strong>اختر باقتك</strong><small>اضغط على العرض الذي يناسبك</small></div></div>
+    <div class="package-grid bw-package-grid" role="radiogroup" aria-label="اختر الباقة">
+     <label class="package-option bw-package"><input type="radio" name="package" value="1" data-price="179" checked><span class="bw-package-top"><strong>باقة البداية</strong><span class="bw-package-mark">1 علبة</span></span><span class="bw-package-price">179 <small>ر.س</small></span><span class="bw-package-foot">علبة واحدة</span><span class="bw-select-indicator">✓</span></label>
+     <label class="package-option bw-package"><input type="radio" name="package" value="2" data-price="199"><span class="bw-package-top"><strong>الباقة الثنائية</strong><span class="bw-package-mark">2 علب</span></span><span class="bw-package-price">199 <small>ر.س</small></span><span class="bw-package-foot">علبتان بسعر خاص</span><span class="bw-select-indicator">✓</span></label>
+     <label class="package-option bw-package"><input type="radio" name="package" value="3" data-price="249"><span class="bw-package-top"><strong>باقة التوفير</strong><span class="bw-package-mark">3 علب</span></span><span class="bw-package-price">249 <small>ر.س</small></span><span class="bw-package-foot">ثلاث علب</span><span class="bw-select-indicator">✓</span></label>
+     <label class="package-option bw-package"><input type="radio" name="package" value="5" data-price="269"><span class="bw-package-top"><strong>باقة العائلة</strong><span class="bw-package-mark">5 علب</span></span><span class="bw-package-price">269 <small>ر.س</small></span><span class="bw-package-foot">خمس علب</span><span class="bw-select-indicator">✓</span></label>
+     <label class="package-option bw-package bw-package-best"><input type="radio" name="package" value="7" data-price="299"><span class="bw-best-tag">أوفر سعر للعلبة</span><span class="bw-package-top"><strong>الباقة الكبرى</strong><span class="bw-package-mark">7 علب</span></span><span class="bw-package-price">299 <small>ر.س</small></span><span class="bw-package-foot">سبع علب — قيمة أكبر</span><span class="bw-select-indicator">✓</span></label>
     </div>
-    <div class="checkout-fields">
-     <div><label for="bw-name">الاسم الكامل</label><input id="bw-name" name="name" autocomplete="name" placeholder="اكتب اسمك" required></div>
-     <div><label for="bw-phone">رقم الهاتف</label><input id="bw-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" required></div>
+
+    <div class="bw-order-summary" aria-live="polite">
+     <div><span class="bw-summary-kicker">ملخص طلبك</span><strong id="bw-summary-qty">باقة البداية · علبة واحدة</strong></div>
+     <div class="bw-summary-price"><small>الإجمالي</small><strong id="bw-total">179 ر.س</strong></div>
     </div>
-    <div class="checkout-total"><span>إجمالي الباقة المختارة</span><strong id="bw-total">179 ر.س</strong></div>
-    <button class="btn checkout-submit" type="submit">تأكيد الطلب الآن</button>
-    <p class="checkout-help">أدخل الاسم ورقم الهاتف وسنتواصل معك لتأكيد الطلب قبل الشحن.</p>
+
+    <div class="bw-step-heading bw-details-heading"><span class="bw-step-number">02</span><div><strong>بيانات التواصل</strong><small>خطوة واحدة ونكمل معك تأكيد الطلب</small></div></div>
+    <div class="checkout-fields bw-checkout-fields">
+     <div><label for="bw-name">الاسم الكامل</label><input id="bw-name" name="name" autocomplete="name" placeholder="مثال: محمد أحمد" required></div>
+     <div><label for="bw-phone">رقم الجوال</label><input id="bw-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" required></div>
+    </div>
+    <button class="btn checkout-submit bw-submit" type="submit"><span>تأكيد طلبي الآن</span><span aria-hidden="true">←</span></button>
+    <p class="checkout-help bw-checkout-help">🔒 بياناتك تستخدم لتأكيد الطلب فقط. سنتواصل معك قبل الشحن.</p>
     <div class="checkout-status" id="bw-status" role="status"></div>
    </form>
   </div>
+  <div class="bw-order-assurance"><span>✓ اختيار الباقة واضح</span><span>✓ تأكيد الطلب عبر الهاتف</span><span>✓ لا حاجة لعنوان الآن</span></div>
  </div>
 </section>
 
@@ -199,12 +274,22 @@ snaptr('track','PAGE_VIEW');
    }
  }
  form.addEventListener('focusin',trackCheckout);
+ const summaryQty=document.getElementById('bw-summary-qty');
+ function updatePackageSummary(r){
+   const count=Number(r.value);
+   const names={1:'باقة البداية',2:'الباقة الثنائية',3:'باقة التوفير',5:'باقة العائلة',7:'الباقة الكبرى'};
+   const countLabel=count===1?'علبة واحدة':count===2?'علبتان':count+' علب';
+   total.textContent=r.dataset.price+' ر.س';
+   if(summaryQty)summaryQty.textContent=(names[count]||'الباقة المختارة')+' · '+countLabel;
+ }
  radios.forEach(function(r){
    r.addEventListener('change',function(){
-     total.textContent=r.dataset.price+' ر.س';
+     updatePackageSummary(r);
      trackCheckout();
    });
  });
+ const initialPackage=form.querySelector('input[name="package"]:checked');
+ if(initialPackage)updatePackageSummary(initialPackage);
 
  function getTrackingData(){
    const params=new URLSearchParams(window.location.search);
@@ -304,7 +389,7 @@ snaptr('track','PAGE_VIEW');
        const defaultPackage=form.querySelector('input[name="package"][value="1"]');
        if(defaultPackage){
          defaultPackage.checked=true;
-         total.textContent=defaultPackage.dataset.price+' ر.س';
+         updatePackageSummary(defaultPackage);
        }
        submitButton.textContent='تم تسجيل الطلب';
      }else{
