@@ -124,6 +124,63 @@ body{padding-bottom:82px}
  .bw-package-mark{font-size:9px}
 }
 
+
+/* COSMA-inspired checkout layout — Bloomwall palette and existing order logic */
+.bw-order-section{padding:38px 14px 58px;background:radial-gradient(circle at 50% 0,#e8f0e3 0,transparent 40%),linear-gradient(180deg,#fff 0,#f8faf5 100%)}
+.bw-order-heading{margin-bottom:17px}
+.bw-order-heading h2{font-size:clamp(23px,5vw,32px);margin:0 0 7px;color:var(--green)}
+.bw-order-heading p{font-size:13px}
+.bw-checkout-card{width:min(610px,100%);margin:auto;border:1px solid #dfe8dc;border-radius:22px;padding:19px;background:#fff;box-shadow:0 22px 55px rgba(23,61,39,.10)}
+.cosma-step{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.cosma-step .bw-step-number{width:31px;height:31px;flex-basis:31px;border-radius:50%;background:var(--green);color:#fff;box-shadow:0 5px 14px rgba(23,61,39,.16)}
+.cosma-step strong{font-size:15px;color:#263b2c}
+.cosma-step small{font-size:10px;color:#788477}
+.cosma-offers{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.bw-package.cosma-offer{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:73px;margin:0;padding:11px 13px;border:1.5px solid #e1e9de;border-radius:13px;background:#fff;text-align:right;cursor:pointer;transition:border-color .18s,box-shadow .18s,background .18s}
+.bw-package.cosma-offer:hover{border-color:#9eb69c}
+.bw-package.cosma-offer:has(input:checked){border-color:var(--green2);background:linear-gradient(135deg,#f8fbf5,#f0f6ed);box-shadow:0 0 0 2px rgba(45,103,61,.09),0 8px 20px rgba(23,61,39,.06)}
+.bw-package.cosma-offer input{position:static;inset:auto;z-index:1;order:0;flex:0 0 18px;width:18px;height:18px;opacity:1;accent-color:var(--green);cursor:pointer}
+.bw-package.cosma-offer .bw-package-top{order:1;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.bw-package.cosma-offer .bw-package-top strong{font-size:14px;color:#302a2e}
+.bw-package.cosma-offer .bw-package-mark{padding:0;background:none;color:#788477;font-size:10px}
+.bw-package.cosma-offer .bw-package-price{order:2;display:flex;align-items:baseline;gap:4px;margin:0;font-size:17px;line-height:1.3;color:var(--green);white-space:nowrap}
+.bw-package.cosma-offer .bw-package-price small{font-size:10px;color:#788477}
+.bw-package.cosma-offer .bw-package-foot{order:3;display:none}
+.bw-package.cosma-offer .bw-select-indicator{display:none}
+.bw-package.cosma-offer .bw-best-tag{top:-8px;right:42px;transform:translateY(-35%);font-size:9px;padding:3px 8px;background:var(--green2);box-shadow:0 4px 12px rgba(23,61,39,.15)}
+.bw-package.cosma-offer:has(.bw-best-tag){margin-top:5px}
+.cosma-divider{height:1px;margin:19px 0 16px;background:linear-gradient(90deg,transparent,#dfe8dc 15%,#dfe8dc 85%,transparent)}
+.bw-details-heading{margin-bottom:11px}
+.cosma-fields{display:grid;grid-template-columns:1fr;gap:9px;margin:0}
+.cosma-fields>div{min-width:0}
+.cosma-fields label{font-size:12px;margin-bottom:5px}
+.cosma-fields input{height:51px;min-height:51px;border:1.2px solid #dce5d9;border-radius:11px;padding:12px 13px;background:#fff;font-size:14px}
+.cosma-fields input:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(45,103,61,.09)}
+.cosma-cod{display:flex;align-items:center;gap:9px;margin:12px 0 0;padding:10px 11px;border:1px solid #dce9dd;border-radius:11px;background:#f5faf5}
+.cosma-cod-icon{flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#e4f2e6;color:#2f7545;font-weight:800}
+.cosma-cod strong{font-size:12px;color:#31583e}
+.cosma-cod small{margin-right:auto;font-size:10px;color:#688071}
+.bw-submit{min-height:55px!important;margin-top:11px!important;border-radius:12px!important;background:linear-gradient(135deg,#2d673d,#173d27)!important;box-shadow:0 10px 23px rgba(23,61,39,.19)!important;font-size:16px!important}
+.bw-submit:hover{filter:brightness(.96)}
+.bw-checkout-help{font-size:10px;margin-top:9px}
+.bw-order-assurance{margin-top:15px;gap:8px 17px;font-size:10px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){
+ .bw-order-section{padding:28px 11px 48px}
+ .bw-checkout-card{padding:14px 12px;border-radius:18px}
+ .bw-order-heading{margin-bottom:14px}
+ .bw-order-heading h2{font-size:24px}
+ .bw-order-heading p{font-size:11px}
+ .bw-package.cosma-offer{min-height:68px;padding:10px 10px;gap:8px}
+ .bw-package.cosma-offer .bw-package-top strong{font-size:13px}
+ .bw-package.cosma-offer .bw-package-price{font-size:16px}
+ .bw-package.cosma-offer .bw-package-mark{font-size:9px}
+ .bw-package.cosma-offer .bw-best-tag{right:36px}
+ .cosma-cod{flex-wrap:wrap}
+ .cosma-cod small{width:100%;margin:0 0 0 36px}
+ .bw-order-assurance{font-size:9px;gap:7px 12px}
+}
+
 </style>
 
 <!-- Snapchat Pixel: Bloomwall -->
@@ -210,26 +267,22 @@ snaptr('track','PAGE_VIEW');
   </div>
   <div class="checkout-card bw-checkout-card" id="BLOOMWALL-CHECKOUT">
    <form id="bloomwall-order-form">
-    <div class="bw-step-heading"><span class="bw-step-number">01</span><div><strong>اختر باقتك</strong><small>اضغط على العرض الذي يناسبك</small></div></div>
-    <div class="package-grid bw-package-grid" role="radiogroup" aria-label="اختر الباقة">
+    <div class="bw-step-heading cosma-step"><span class="bw-step-number">1</span><div><strong>اختَر باقتك</strong><small>اضغط على العرض المناسب لك</small></div></div>
+    <fieldset class="package-grid bw-package-grid cosma-offers" role="radiogroup" aria-label="اختر الباقة"><legend class="visually-hidden">اختر باقتك</legend>
      <label class="package-option bw-package"><input type="radio" name="package" value="1" data-price="179" checked><span class="bw-package-top"><strong>باقة البداية</strong><span class="bw-package-mark">1 علبة</span></span><span class="bw-package-price">179 <small>ر.س</small></span><span class="bw-package-foot">علبة واحدة</span><span class="bw-select-indicator">✓</span></label>
      <label class="package-option bw-package"><input type="radio" name="package" value="2" data-price="199"><span class="bw-package-top"><strong>الباقة الثنائية</strong><span class="bw-package-mark">2 علب</span></span><span class="bw-package-price">199 <small>ر.س</small></span><span class="bw-package-foot">علبتان بسعر خاص</span><span class="bw-select-indicator">✓</span></label>
      <label class="package-option bw-package"><input type="radio" name="package" value="3" data-price="249"><span class="bw-package-top"><strong>باقة التوفير</strong><span class="bw-package-mark">3 علب</span></span><span class="bw-package-price">249 <small>ر.س</small></span><span class="bw-package-foot">ثلاث علب</span><span class="bw-select-indicator">✓</span></label>
      <label class="package-option bw-package"><input type="radio" name="package" value="5" data-price="269"><span class="bw-package-top"><strong>باقة العائلة</strong><span class="bw-package-mark">5 علب</span></span><span class="bw-package-price">269 <small>ر.س</small></span><span class="bw-package-foot">خمس علب</span><span class="bw-select-indicator">✓</span></label>
      <label class="package-option bw-package bw-package-best"><input type="radio" name="package" value="7" data-price="299"><span class="bw-best-tag">أوفر سعر للعلبة</span><span class="bw-package-top"><strong>الباقة الكبرى</strong><span class="bw-package-mark">7 علب</span></span><span class="bw-package-price">299 <small>ر.س</small></span><span class="bw-package-foot">سبع علب — قيمة أكبر</span><span class="bw-select-indicator">✓</span></label>
-    </div>
-
-    <div class="bw-order-summary" aria-live="polite">
-     <div><span class="bw-summary-kicker">ملخص طلبك</span><strong id="bw-summary-qty">باقة البداية · علبة واحدة</strong></div>
-     <div class="bw-summary-price"><small>الإجمالي</small><strong id="bw-total">179 ر.س</strong></div>
-    </div>
-
-    <div class="bw-step-heading bw-details-heading"><span class="bw-step-number">02</span><div><strong>بيانات التواصل</strong><small>خطوة واحدة ونكمل معك تأكيد الطلب</small></div></div>
-    <div class="checkout-fields bw-checkout-fields">
+    </fieldset>
+    <div class="cosma-divider"></div>
+    <div class="bw-step-heading bw-details-heading cosma-step"><span class="bw-step-number">2</span><div><strong>بيانات الطلب</strong><small>أدخل الاسم ورقم الجوال لتأكيد طلبك</small></div></div>
+    <div class="checkout-fields bw-checkout-fields cosma-fields">
      <div><label for="bw-name">الاسم الكامل</label><input id="bw-name" name="name" autocomplete="name" placeholder="مثال: محمد أحمد" required></div>
      <div><label for="bw-phone">رقم الجوال</label><input id="bw-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" required></div>
     </div>
-    <button class="btn checkout-submit bw-submit" type="submit"><span>تأكيد طلبي الآن</span><span aria-hidden="true">←</span></button>
+    <div class="cosma-cod"><span class="cosma-cod-icon">✓</span><strong>الدفع عند الاستلام</strong><small>سنتواصل معك لتأكيد الطلب قبل الشحن</small></div>
+    <button class="btn checkout-submit bw-submit" type="submit">تأكيد الطلب الآن</button>
     <p class="checkout-help bw-checkout-help">🔒 بياناتك تستخدم لتأكيد الطلب فقط. سنتواصل معك قبل الشحن.</p>
     <div class="checkout-status" id="bw-status" role="status"></div>
    </form>
