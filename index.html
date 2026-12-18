@@ -160,20 +160,152 @@ snaptr('track','PAGE_VIEW');
 
 <script>
 (function(){
+ const API_URL='https://script.google.com/macros/s/AKfycbxxBGHE4mZ5iDdplvvaFxVhrHoOMETyRoafgk8iG-DGx9vhY27JgFhc3VHFBO22hu4x0w/exec';
+ const SKU='BLOOMWALL-SEEDS';
  const form=document.getElementById('bloomwall-order-form');
  if(!form)return;
  const total=document.getElementById('bw-total');
  const radios=form.querySelectorAll('input[name="package"]');
- radios.forEach(function(r){r.addEventListener('change',function(){total.textContent=r.dataset.price+' ر.س';});});
- form.addEventListener('submit',function(e){
-  e.preventDefault();
-  const name=document.getElementById('bw-name').value.trim();
-  const phone=document.getElementById('bw-phone').value.replace(/[\\s-]/g,'');
-  const status=document.getElementById('bw-status');
-  if(name.length<2){status.style.display='block';status.textContent='يرجى إدخال الاسم بشكل صحيح.';return;}
-  if(!/^\\+?[0-9]{8,15}$/.test(phone)){status.style.display='block';status.textContent='يرجى إدخال رقم هاتف صحيح.';return;}
-  status.style.display='block';
-  status.textContent='تم تجهيز واجهة الطلب، لكن استقبال الطلبات لم يُفعّل بعد. أرسل رابط API لتفعيل الإرسال وتسجيل عملية الشراء.';
+ const submitButton=form.querySelector('button[type="submit"]');
+ const status=document.getElementById('bw-status');
+ let checkoutTracked=false;
+
+ function showStatus(message,kind){
+   status.style.display='block';
+   status.textContent=message;
+   status.style.background=kind==='success'?'#eaf7ee':kind==='error'?'#fff0f0':'#fff5e8';
+   status.style.color=kind==='success'?'#205b32':kind==='error'?'#a32121':'#795b2c';
+ }
+ function normalizeDigits(value){
+   return String(value).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+     .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);});
+ }
+ function trackCheckout(){
+   if(checkoutTracked)return;
+   checkoutTracked=true;
+   if(typeof window.snaptr==='function'){
+     window.snaptr('track','START_CHECKOUT');
+   }
+ }
+ form.addEventListener('focusin',trackCheckout);
+ radios.forEach(function(r){
+   r.addEventListener('change',function(){
+     total.textContent=r.dataset.price+' ر.س';
+     trackCheckout();
+   });
+ });
+
+ function getTrackingData(){
+   const params=new URLSearchParams(window.location.search);
+   const utm={};
+   ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){
+     const v=params.get(k);
+     if(v)utm[k]=v;
+   });
+   const clickId=params.get('sc_click_id')||params.get('ScCid')||params.get('snap_click_id');
+   if(clickId)utm.sc_click_id=clickId;
+   return utm;
+ }
+
+ async function verifySaved(transactionId){
+   const checkUrl=API_URL+'?check='+encodeURIComponent(transactionId)+
+     '&sku='+encodeURIComponent(SKU)+'&_='+Date.now();
+   for(let attempt=0;attempt<9;attempt++){
+     try{
+       const response=await fetch(checkUrl,{method:'GET',cache:'no-store'});
+       if(response.ok){
+         const result=await response.json();
+         if(result && result.ok && result.saved===true)return true;
+       }
+     }catch(err){
+       // A cross-origin verification failure is not treated as a successful order.
+     }
+     await new Promise(function(resolve){setTimeout(resolve,1100);});
+   }
+   return false;
+ }
+
+ form.addEventListener('submit',async function(e){
+   e.preventDefault();
+   if(submitButton.disabled)return;
+
+   const name=document.getElementById('bw-name').value.trim();
+   const phone=normalizeDigits(document.getElementById('bw-phone').value).replace(/[\s()-]/g,'');
+   const selected=form.querySelector('input[name="package"]:checked');
+
+   if(name.length<2){
+     showStatus('يرجى إدخال الاسم بشكل صحيح.','error');
+     document.getElementById('bw-name').focus();
+     return;
+   }
+   if(!/^\+?[0-9]{8,15}$/.test(phone)){
+     showStatus('رقم الهاتف غير صحيح. يرجى إدخال رقم هاتف صالح.','error');
+     document.getElementById('bw-phone').focus();
+     return;
+   }
+   if(!selected){
+     showStatus('يرجى اختيار الباقة أولاً.','error');
+     return;
+   }
+
+   const offerCode=Number(selected.value);
+   const price=Number(selected.dataset.price);
+   const transactionId='BW-'+Date.now()+'-'+Math.random().toString(36).slice(2,9).toUpperCase();
+   const payload={
+     productSku:SKU,
+     sku:SKU,
+     offerCode:offerCode,
+     transactionId:transactionId,
+     name:name,
+     phone:phone,
+     pageUrl:window.location.href,
+     source:'Bloomwall Website',
+     utm:getTrackingData()
+   };
+
+   submitButton.disabled=true;
+   submitButton.textContent='جارٍ إرسال طلبك...';
+   showStatus('جارٍ إرسال الطلب والتحقق من تسجيله، يرجى الانتظار وعدم إغلاق الصفحة.','pending');
+
+   try{
+     // text/plain is used to avoid a browser CORS preflight; Apps Script reads the JSON body.
+     await fetch(API_URL,{
+       method:'POST',
+       mode:'no-cors',
+       redirect:'follow',
+       headers:{'Content-Type':'text/plain;charset=UTF-8'},
+       body:JSON.stringify(payload)
+     });
+
+     const saved=await verifySaved(transactionId);
+     if(saved){
+       showStatus('تم استلام طلبك بنجاح! سنتواصل معك قريباً لتأكيد الطلب.','success');
+       if(typeof window.snaptr==='function'){
+         window.snaptr('track','PURCHASE',{
+           price:price,
+           currency:'SAR',
+           transaction_id:transactionId,
+           item_ids:[SKU],
+           number_items:Number(selected.value)
+         });
+       }
+       form.reset();
+       const defaultPackage=form.querySelector('input[name="package"][value="1"]');
+       if(defaultPackage){
+         defaultPackage.checked=true;
+         total.textContent=defaultPackage.dataset.price+' ر.س';
+       }
+       submitButton.textContent='تم تسجيل الطلب';
+     }else{
+       showStatus('أرسلنا الطلب، لكن تعذّر تأكيد تسجيله في النظام حتى الآن. لا تكرر الطلب مباشرة؛ يرجى المحاولة بعد قليل أو التواصل معنا للتأكد.','error');
+       submitButton.disabled=false;
+       submitButton.textContent='إعادة المحاولة';
+     }
+   }catch(err){
+     showStatus('تعذّر إرسال الطلب حالياً. تحقق من اتصال الإنترنت ثم حاول مجدداً.','error');
+     submitButton.disabled=false;
+     submitButton.textContent='إعادة المحاولة';
+   }
  });
 })();
 </script>
