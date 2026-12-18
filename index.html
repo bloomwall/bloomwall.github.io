@@ -201,6 +201,14 @@ body{padding-bottom:82px}
 .offer{position:relative;display:flex;align-items:center;gap:11px;border:1px solid #e1e9de;border-radius:13px;padding:13px 12px;margin:9px 0;cursor:pointer;background:#fff;transition:border-color .18s,background .18s,box-shadow .18s}
 .offer:has(input:checked){border-color:var(--green2);background:#f5f9f2;box-shadow:inset 0 0 0 1px var(--green2)}
 .offer.featured{border-color:#b9cdb3;background:linear-gradient(135deg,#fbfdf9,#f0f6ec)}
+.offer{padding-top:17px;padding-bottom:17px}
+.offer .badge{top:-10px;left:14px;padding:4px 10px;border-radius:999px;background:#edf4e9;border:1px solid #d6e5cf;color:#315b39;font-size:10px;font-weight:800;letter-spacing:.1px;box-shadow:0 3px 9px rgba(23,61,39,.08)}
+.offer-smart .badge{background:#eef3f8;border-color:#d6e1eb;color:#49647c}
+.offer-save .badge{background:#f8efe0;border-color:#ead8b6;color:#8a6428}
+.offer-best{border:1.7px solid #d3ad58!important;background:linear-gradient(115deg,#fffdf5 0%,#fbf4df 55%,#fffaf0 100%)!important;box-shadow:0 7px 20px rgba(166,126,43,.12)}
+.offer-best .badge{background:linear-gradient(135deg,#f5e5b4,#d9b45e);border-color:#c9a34e;color:#503b12;box-shadow:0 4px 12px rgba(166,126,43,.2)}
+.offer-best .details b,.offer-best .price strong{color:#72531c}
+.offer-best:has(input:checked){border-color:#bd9140!important;box-shadow:0 0 0 2px rgba(189,145,64,.16),0 9px 24px rgba(166,126,43,.14)!important}
 .offer.featured:has(input:checked){border-color:var(--green2);background:linear-gradient(135deg,#f3f8ef,#eaf3e6)}
 .offer input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--green2)}
 .offer .details{display:flex;flex-direction:column;flex:1}
@@ -331,10 +339,10 @@ snaptr('track','PAGE_VIEW');
 
 <fieldset class="offers">
       <legend class="visually-hidden">اختر الباقة</legend>
-      <label class="offer"><input type="radio" name="package" value="1" data-price="179" checked><span class="details"><b>باقة البداية</b><small>علبة واحدة</small></span><span class="price"><strong>179 ريال</strong><small>للبداية</small></span></label>
-      <label class="offer"><input type="radio" name="package" value="2" data-price="199"><span class="details"><b>الباقة الثنائية</b><small>علبتان</small></span><span class="price"><strong>199 ريال</strong><small>سعر خاص</small></span></label>
-      <label class="offer"><input type="radio" name="package" value="3" data-price="249"><span class="details"><b>باقة التوفير</b><small>3 علب</small></span><span class="price"><strong>249 ريال</strong><small>توفير أكبر</small></span></label>
-      <label class="offer"><input type="radio" name="package" value="5" data-price="269"><span class="details"><b>باقة العائلة</b><small>5 علب</small></span><span class="price"><strong>269 ريال</strong><small>قيمة ممتازة</small></span></label>
+      <label class="offer offer-start"><input type="radio" name="package" value="1" data-price="179" checked><span class="badge">للتجربة الأولى</span><span class="details"><b>باقة البداية</b><small>علبة واحدة · بداية جميلة لحديقتك</small></span><span class="price"><strong>179 ريال</strong><small>للبداية</small></span></label>
+      <label class="offer offer-smart"><input type="radio" name="package" value="2" data-price="199"><span class="badge">اختيار ذكي</span><span class="details"><b>الباقة الثنائية</b><small>علبتان · مساحة أوسع للألوان</small></span><span class="price"><strong>199 ريال</strong><small>سعر خاص</small></span></label>
+      <label class="offer offer-save"><input type="radio" name="package" value="3" data-price="249"><span class="badge">توفير أكبر</span><span class="details"><b>باقة التوفير</b><small>3 علب · لمسة ممتدة من الجمال</small></span><span class="price"><strong>249 ريال</strong><small>قيمة مميزة</small></span></label>
+      <label class="offer featured offer-best"><input type="radio" name="package" value="5" data-price="269"><span class="badge">✦ أفضل قيمة</span><span class="details"><b>باقة العائلة</b><small>5 علب · مساحة أكبر بسعر أوفر</small></span><span class="price"><strong>269 ريال</strong><small>العرض الأوفر</small></span></label>
       </fieldset>
     </section>
 
