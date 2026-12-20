@@ -300,7 +300,8 @@ body{padding-bottom:82px}
 (function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function(){a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};a.queue=[];var s='script';var r=t.createElement(s);r.async=true;r.src=n;var u=t.getElementsByTagName(s)[0];u.parentNode.insertBefore(r,u);})(window,document,'https://sc-static.net/scevent.min.js');
 snaptr('init','c58d0af5-1b61-4b04-8dcd-f7ed305a6fba');
 snaptr('init','233915bf-25f6-4119-9362-701fe3212185');
-snaptr('track','PAGE_VIEW');
+snaptr('track','c58d0af5-1b61-4b04-8dcd-f7ed305a6fba','PAGE_VIEW');
+snaptr('track','233915bf-25f6-4119-9362-701fe3212185','PAGE_VIEW');
 </script>
 </head>
 <body>
@@ -448,7 +449,8 @@ snaptr('track','PAGE_VIEW');
    if(checkoutTracked)return;
    checkoutTracked=true;
    if(typeof window.snaptr==='function'){
-     window.snaptr('track','START_CHECKOUT');
+     window.snaptr('track','c58d0af5-1b61-4b04-8dcd-f7ed305a6fba','START_CHECKOUT');
+     window.snaptr('track','233915bf-25f6-4119-9362-701fe3212185','START_CHECKOUT');
    }
  }
  form.addEventListener('focusin',trackCheckout);
@@ -555,7 +557,14 @@ snaptr('track','PAGE_VIEW');
      if(saved){
        showStatus('تم استلام طلبك بنجاح! سنتواصل معك قريباً لتأكيد الطلب.','success');
        if(typeof window.snaptr==='function'){
-         window.snaptr('track','PURCHASE',{
+         window.snaptr('track','c58d0af5-1b61-4b04-8dcd-f7ed305a6fba','PURCHASE',{
+           price:price,
+           currency:'SAR',
+           transaction_id:transactionId,
+           item_ids:[SKU],
+           number_items:Number(selected.value)
+         });
+         window.snaptr('track','233915bf-25f6-4119-9362-701fe3212185','PURCHASE',{
            price:price,
            currency:'SAR',
            transaction_id:transactionId,
